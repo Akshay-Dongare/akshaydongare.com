@@ -495,14 +495,18 @@ html.skip-boot .boot-mask {
    caret appears with its line, stays solid while it types, then keeps blinking at the end.
    The caret's box spans the whole line and draws the block in ::before, so it rides on translate, where 100% is the
    line's width. On left, every step was a layout shift: the hero's typing was all of the homepage's CLS, and the boot
-   lockup's all of every route's on a first visit. */
+   lockup's all of every route's on a first visit.
+   A finished line rests on its own style, not on the animation's last step: the clip and the ride fill backwards only,
+   and the caret's own translate is where the ride ends. WebKit can sample an animation less than 1µs before its end,
+   count it as finished with progress just under 1, and never sample it again, so steps(n, end) held n-1: on iOS the
+   hero's name and its second role segment stayed one character short. */
 .typed-line {
   position: relative;
   display: inline-block;
   white-space: nowrap;
 }
 .typed-text {
-  animation: typed-open var(--type-ms) steps(var(--chars), end) var(--type-delay) both;
+  animation: typed-open var(--type-ms) steps(var(--chars), end) var(--type-delay) backwards;
 }
 .typed-caret {
   position: absolute;
@@ -510,7 +514,7 @@ html.skip-boot .boot-mask {
   left: 0;
   width: 100%;
   height: 1.1em;
-  translate: 0 -50%;
+  translate: 100% -50%;
   pointer-events: none;
 }
 .typed-caret::before {
@@ -523,19 +527,19 @@ html.skip-boot .boot-mask {
 }
 .typed-caret-pass {
   animation:
-    typed-caret-ride var(--type-ms) steps(var(--chars), end) var(--type-delay) both,
+    typed-caret-ride var(--type-ms) steps(var(--chars), end) var(--type-delay) backwards,
     typed-caret-leave 1ms linear calc(var(--type-delay) + var(--type-ms)) forwards;
 }
 .typed-caret-type {
   opacity: 0;
   animation:
-    typed-caret-ride var(--type-ms) steps(var(--chars), end) var(--type-delay) both,
+    typed-caret-ride var(--type-ms) steps(var(--chars), end) var(--type-delay) backwards,
     typed-caret-solid var(--type-ms) step-end var(--type-delay);
 }
 .typed-caret-rest {
   opacity: 0;
   animation:
-    typed-caret-ride var(--type-ms) steps(var(--chars), end) var(--type-delay) both,
+    typed-caret-ride var(--type-ms) steps(var(--chars), end) var(--type-delay) backwards,
     typed-caret-blink 1s step-end calc(var(--type-delay) + var(--type-ms)) infinite,
     typed-caret-solid var(--type-ms) step-end var(--type-delay);
 }
