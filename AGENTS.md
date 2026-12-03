@@ -140,9 +140,12 @@ In October 2026 / was 625KB raw and 197KB gzipped, and each route's budget is it
 rounded up: Framer Motion's full bundle coming back (39KB raw, 10KB gzipped) breaks it, and the static three.js import
 took / to 1346KB. A pull request that means to grow runs `npm run budget -- --update` and commits `e2e/budget.json`,
 saying why. A new route without a budget fails, as does a budget for a route that is gone. The stale Turbopack cache
-note below applies to the build the specs run on, too. `@playwright/test` is 1.63.0, the version whose Chromium is
-preinstalled in cloud containers; if Dependabot moves it past that, launch locally with
-`executablePath: '/opt/pw-browsers/chromium'` rather than running `playwright install`.
+note below applies to the build the specs run on, too. A cloud container ships one Chromium, at
+`/opt/pw-browsers/chromium`, for the Playwright release its image was built with, and cannot download another, so
+once Dependabot moves `@playwright/test` past that release the browser it expects is missing. `playwright.config.ts`
+then launches the shipped one, and `npm run e2e` works unchanged; do not run `playwright install` there. In December
+2026 the package was 1.64.1 and the container's Chromium was 1.63.0's, and all 71 specs passed on it. Wherever the
+expected browser exists or `/opt/pw-browsers` does not, CI and the owner's machine included, nothing changes.
 
 Commits are authored as Akshay Dongare <akshay@akshaydongare.com> and carry no AI attribution: no
 `Co-Authored-By` or `Claude-Session` trailers, and no model or tool names in the message. Pull request
