@@ -12,7 +12,7 @@ import { handOffCard } from "@/lib/cardHandoff";
 import { flyCard } from "@/lib/cardFlight";
 import { FEATURED, type FeaturedId } from "@/lib/work";
 
-// A fallback figure is a floor, so its pill says "15M+".
+// A fallback figure is a floor, so its pill says "18M+".
 const atLeast = (value: string, floor: boolean) => (floor ? `${value}+` : value);
 
 // All four are open at once: a recruiter gives the page seconds, and a name behind a click
