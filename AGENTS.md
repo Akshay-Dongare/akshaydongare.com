@@ -89,7 +89,7 @@ the modules they test with a `.ts` extension (`allowImportingTsExtensions`), and
 may go through the `@/` alias. They cover what has broken before and runs where nothing else looks: the download figures
 and their fallback (`lib/downloads.ts`, with `fetch` stubbed), both pre-paint scripts (`lib/prepaint.ts`, run in a
 `node:vm` stand-in for the page before first paint), the particle generators' buffers, and `vercel.json`'s ignore
-command, run in a throwaway repository. Each was checked by reintroducing a past bug: flooring the monthly figure,
+command, run in a throwaway repository. Each was checked by reintroducing a past bug: flooring the monthly figure, reading the 29-day badge,
 accepting a "0" badge, and marking the boot played only after hydration, all fail. For the ignore command, excluding
 every path, dropping `|| false`, ignoring the last deployment and excluding `.mdx` fail too.
 `.github/workflows/ci.yml` runs lint, the type check and the tests on every pull request and on `main`, and beside
@@ -789,7 +789,7 @@ stops there, so the underline marks the claim rather than the words around it. A
 `PYPI_URL` and monthly ones to `PEPY_URL` (both in `lib/downloads.ts`). pepy's page header still says
 the latest version is 0.6.6: its metadata last synced on 24 May 2026, although its download counts
 are current. No pepy URL avoids that header, so pepy backs only the monthly count, which it states
-as "in the last 30 days". The monthly figure keeps one decimal, rounded as pepy's page rounds it, so the number matches the page it links to ("1.2 million"). The default badge rounds to "1M", and the plain badge ignores `units`, so `lib/downloads.ts` reads pepy's personalized badge with `period=month&units=none` and formats the raw count itself; a compact badge still passes through if pepy ever ignores the option. PyPI lists every release but shows no download count at all, so the
+as "in the last 30 days". The monthly figure keeps one decimal, rounded as pepy's page rounds it, so the number matches the page it links to ("1.2 million"). `lib/downloads.ts` sums the last 30 days of pepy's daily counts (`/api/v2/projects/langchain-litellm`, per day and version, about 89 days), by date, so a day with no entry counts as none, and formats the raw sum itself. pepy's monthly badge sums only 29: in December 2026 it matched the 29-day sum to the download, and over the 60 days then on record it rounded one decimal below the page on 27, 1.2 million against pepy's 1.3M on 10 December. pepy's docs ask for a key on that API, but it answers without one; if that stops, or the response is malformed, starts inside the window or falls under the floor, the figure falls back to the badge (`period=month&units=none`, since the default rounds to "1M" and the plain badge ignores `units`) and logs a warning, so a closed API costs one day of the window, never the page. A compact badge still passes through if pepy ever ignores the option. PyPI lists every release but shows no download count at all, so the
 pill's accessible name calls it the package on PyPI, not a citation for the figure. Every figure on the site is a
 link, both of them on /about and in the /work card too, where they once rendered as plain text, the card's as part of
 a template string. In body copy a figure looks like the paragraph's other links, underlined at rest; in display type,

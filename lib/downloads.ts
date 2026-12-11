@@ -1,9 +1,14 @@
-// Keyless live langchain-litellm stats: downloads from pepy's badge SVG, the same number as its keyed JSON API;
-// releases from PyPI's JSON, as /about and /work say "N downloads across M releases" and a half-live pair would clash.
+// Keyless live langchain-litellm stats: all-time downloads from pepy's badge SVG, the monthly count from pepy's daily
+// figures, and releases from PyPI's JSON, as /about and /work say "N downloads across M releases" and a half-live pair
+// would clash.
 
 const BADGE_TOTAL = "https://static.pepy.tech/badge/langchain-litellm";
-// Unrounded, so the monthly figure keeps a decimal: the default badge says "1M" where pepy's own page, which the
-// figure links to, says 1.2M. The plain badge ignores units; the personalized one honours it.
+// Per-day, per-version counts for the last 89 days. pepy's docs ask for a key here, but it answers without one; if
+// that stops, the monthly badge below takes over.
+const DAILY = "https://pepy.tech/api/v2/projects/langchain-litellm";
+// pepy's page says "last 30 days", and the monthly figure links there, so it sums 30. The badge's period=month sums
+// 29 (measured December 2026: it matched the 29-day sum to the download), which rounded one decimal below the page
+// on 27 days of 60. Kept only as the fallback, unrounded so it keeps a decimal; the plain badge ignores units.
 const BADGE_MONTH = "https://static.pepy.tech/personalized-badge/langchain-litellm?period=month&units=none&left_text=downloads";
 const PYPI = "https://pypi.org/pypi/langchain-litellm/json";
 const REVALIDATE = 3600; // 1h. Counts change daily and pepy caches 12h, so faster polling refetches the same value.
@@ -88,6 +93,54 @@ async function fetchBadgeCount(url: string, min: number): Promise<string> {
     return value;
 }
 
+const WINDOW_DAYS = 30;
+const DAY_MS = 864e5;
+
+/** pepy's last 30 days, by date: the latest day it has and the 29 before it, a day with no entry counting as none.
+    Returns the raw count as a string, the form the badge gives, so both go through the same check and rounding. */
+async function fetchThirtyDays(): Promise<string> {
+    const res = await fetch(DAILY, { next: { revalidate: REVALIDATE }, signal: AbortSignal.timeout(5000) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = (await res.json().catch(() => null)) as { downloads?: unknown } | null;
+    const days = data?.downloads;
+    if (!days || typeof days !== "object") throw new Error("no downloads in the response");
+    const entries = Object.entries(days as Record<string, unknown>);
+    if (entries.some(([date]) => !/^\d{4}-\d{2}-\d{2}$/.test(date))) throw new Error("a day that is not a date");
+    const dates = entries.map(([date]) => date).sort();
+    const last = dates[dates.length - 1];
+    if (!last) throw new Error("no days in the response");
+    const first = new Date(Date.parse(last) - (WINDOW_DAYS - 1) * DAY_MS).toISOString().slice(0, 10);
+    // A response that starts inside the window would undercount it.
+    if (dates[0] > first) throw new Error(`data starts ${dates[0]}, inside the window from ${first}`);
+    let sum = 0;
+    for (const [date, versions] of entries) {
+        if (date < first) continue;
+        for (const n of Object.values((versions ?? {}) as Record<string, unknown>)) {
+            if (typeof n !== "number" || !Number.isFinite(n) || n < 0) throw new Error(`${date} has a count that is not one`);
+            sum += n;
+        }
+    }
+    if (sum < MIN_LIVE.monthly) throw new Error(`${sum} is below the floor of ${MIN_LIVE.monthly}`);
+    return String(sum);
+}
+
+/** The 30-day sum, or the 29-day badge when pepy's daily figures fail. Rejects only when both do, naming both. */
+async function fetchMonthly(): Promise<string> {
+    const why = (e: unknown) => (e instanceof Error ? e.message : String(e));
+    try {
+        return await fetchThirtyDays();
+    } catch (daily) {
+        try {
+            const count = await fetchBadgeCount(BADGE_MONTH, MIN_LIVE.monthly);
+            // Logged, so the day pepy closes its daily figures shows in the runtime logs, not as a figure a day short.
+            console.warn(`langchain-litellm stats: daily counts: ${why(daily)}. Using the 29-day monthly badge.`);
+            return count;
+        } catch (badge) {
+            throw new Error(`daily counts: ${why(daily)}; badge: ${why(badge)}`);
+        }
+    }
+}
+
 async function fetchReleaseCount(): Promise<number> {
     const res = await fetch(PYPI, { next: { revalidate: REVALIDATE }, signal: AbortSignal.timeout(5000) });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -102,7 +155,7 @@ async function fetchReleaseCount(): Promise<number> {
 export async function fetchLive() {
     const [total, monthly, releases] = await Promise.allSettled([
         fetchBadgeCount(BADGE_TOTAL, MIN_LIVE.total),
-        fetchBadgeCount(BADGE_MONTH, MIN_LIVE.monthly),
+        fetchMonthly(),
         fetchReleaseCount(),
     ]);
     return { total, monthly, releases };
