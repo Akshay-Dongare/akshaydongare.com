@@ -37,10 +37,12 @@ export interface PackageStats {
 const SCALE: Record<string, string> = { K: "thousand", M: "million", B: "billion" };
 const UNIT: Record<string, number> = { K: 1e3, M: 1e6, B: 1e9 };
 
-/** Floors as of 27 October 2026, when pepy said 16M and 1.2M and PyPI listed 34 releases with files. Rendered only
-    at build or in dev when a source is down, and worded "over", so each must stay at or below the live figure.
-    scripts/check-fallback.ts warns from CI when they fall more than 10% behind. */
-export const FALLBACK = { compact: "15M", monthlyCompact: "1M", releases: 34 };
+/** Floors rendered only at build or in dev when a source is down, and worded "over". The monthly and release floors
+    date from 27 October 2026, when pepy said 1.2M and PyPI listed 34 releases with files. The all-time 18M was set on
+    11 December 2026 by the owner's call, while pepy's total was 17,952,085, so it ran about 48K ahead of the count
+    until pepy passed 18M. scripts/check-fallback.ts warns from CI when a floor falls 10% behind or is not under the
+    live figure. */
+export const FALLBACK = { compact: "18M", monthlyCompact: "1M", releases: 34 };
 
 /** The all-time count and the releases only go up, so a live value under FALLBACK is a pepy or PyPI fault, "0" included.
     The monthly count can fall, so its floor is half FALLBACK's: a real slump still shows, an empty month does not. */

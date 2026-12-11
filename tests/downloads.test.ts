@@ -60,8 +60,8 @@ function phase(name: "dev" | "build" | "server") {
 }
 
 const FALLBACK_STATS = {
-    compact: "15M",
-    long: "15 million",
+    compact: "18M",
+    long: "18 million",
     monthlyCompact: "1M",
     monthlyLong: "1 million",
     releases: 34,
@@ -69,10 +69,10 @@ const FALLBACK_STATS = {
 };
 
 test("formats the live figures", async () => {
-    serve({ total: badge("16M"), month: badge("1,234,567") });
+    serve({ total: badge("19M"), month: badge("1,234,567") });
     assert.deepEqual(await getPackageStats(), {
-        compact: "16M",
-        long: "16 million",
+        compact: "19M",
+        long: "19 million",
         monthlyCompact: "1.2M",
         monthlyLong: "1.2 million",
         releases: 35, // the yanked 0.99.1 has no files
@@ -82,16 +82,16 @@ test("formats the live figures", async () => {
 
 test("rounds the monthly count to one decimal, as pepy's page does", async () => {
     for (const [raw, shown] of [["1149999", "1.1M"], ["1150000", "1.2M"], ["999960", "1M"], ["2,000,000", "2M"], ["612,345", "612.3K"]]) {
-        serve({ total: badge("16M"), month: badge(raw) });
+        serve({ total: badge("19M"), month: badge(raw) });
         assert.equal((await getPackageStats()).monthlyCompact, shown, raw);
     }
 });
 
 test("passes an already compact badge through, in either case", async () => {
-    serve({ total: badge("16m"), month: badge("1M") });
+    serve({ total: badge("19m"), month: badge("1M") });
     const stats = await getPackageStats();
-    assert.equal(stats.compact, "16M");
-    assert.equal(stats.long, "16 million");
+    assert.equal(stats.compact, "19M");
+    assert.equal(stats.long, "19 million");
     assert.equal(stats.monthlyLong, "1 million");
 });
 
@@ -101,23 +101,23 @@ test("falls back rather than render an error page as a figure", async () => {
 });
 
 test("rejects a 0, a value under the floor and a non-numeric badge", async () => {
-    for (const [total, month] of [["0", "0"], ["14M", "499,999"], ["14.9M", "0.4M"], ["n/a", "inf"], ["-16M", "1e6"]]) {
+    for (const [total, month] of [["0", "0"], ["17M", "499,999"], ["17.9M", "0.4M"], ["n/a", "inf"], ["-19M", "1e6"]]) {
         serve({ total: badge(total), month: badge(month), releases: pypi(33) });
         assert.deepEqual(await getPackageStats(), FALLBACK_STATS, `${total} / ${month}`);
     }
 });
 
 test("accepts a value at the floor", async () => {
-    serve({ total: badge("15M"), month: badge("500,000"), releases: pypi(34) });
+    serve({ total: badge("18M"), month: badge("500,000"), releases: pypi(34) });
     const stats = await getPackageStats();
-    assert.deepEqual([stats.compact, stats.monthlyCompact, stats.releases], ["15M", "500K", 34]);
+    assert.deepEqual([stats.compact, stats.monthlyCompact, stats.releases], ["18M", "500K", 34]);
     assert.deepEqual(stats.floor, { total: false, monthly: false });
 });
 
 test("marks only the figure that fell back as a floor", async () => {
-    serve({ total: badge("16M"), month: badge("0") });
+    serve({ total: badge("19M"), month: badge("0") });
     const stats = await getPackageStats();
-    assert.equal(stats.compact, "16M");
+    assert.equal(stats.compact, "19M");
     assert.equal(stats.monthlyCompact, FALLBACK.monthlyCompact);
     assert.deepEqual(stats.floor, { total: false, monthly: true });
 });
@@ -126,10 +126,10 @@ test("throws on a production server, so the last good page stays cached", async 
     phase("server");
     serve({ total: badge("0"), month: badge("1,234,567") });
     await assert.rejects(getPackageStats(), /total: 0 is below the floor/);
-    serve({ total: badge("16M"), month: badge("1,234,567"), releases: new Error("offline") });
+    serve({ total: badge("19M"), month: badge("1,234,567"), releases: new Error("offline") });
     await assert.rejects(getPackageStats(), /releases: offline/);
-    serve({ total: badge("16M"), month: badge("1,234,567") });
-    assert.equal((await getPackageStats()).compact, "16M");
+    serve({ total: badge("19M"), month: badge("1,234,567") });
+    assert.equal((await getPackageStats()).compact, "19M");
 });
 
 test("falls back during next build and next dev, so neither breaks offline", async () => {
@@ -142,7 +142,7 @@ test("falls back during next build and next dev, so neither breaks offline", asy
 
 test("sums the last 30 days of pepy's daily counts, as its page does", async () => {
     // 31 days of 42,000: the badge's window and the page's differ by a day, and only 30 of them count.
-    serve({ total: badge("16M"), month: badge("1"), days: daily(31, 42_000) });
+    serve({ total: badge("19M"), month: badge("1"), days: daily(31, 42_000) });
     const stats = await getPackageStats();
     assert.equal(stats.monthlyCompact, "1.3M"); // 1,260,000; the 29 days the badge sums would say 1.2M
     assert.equal(stats.monthlyLong, "1.3 million");
@@ -152,7 +152,7 @@ test("sums the last 30 days of pepy's daily counts, as its page does", async () 
 test("counts a missing day as none, by date rather than by entry", async () => {
     // 30 entries, but one falls 31 days back: the window holds 29 of them.
     const old = { "2026-11-10": { "0.1.0": 42_000 } };
-    serve({ total: badge("16M"), month: badge("1"), days: daily(29, 42_000, "2026-12-10", old) });
+    serve({ total: badge("19M"), month: badge("1"), days: daily(29, 42_000, "2026-12-10", old) });
     assert.equal((await getPackageStats()).monthlyCompact, "1.2M"); // 1,218,000
 });
 
@@ -170,7 +170,7 @@ test("uses the monthly badge when pepy's daily counts fail or cannot be trusted"
         ["under the floor", daily(30, 10_000)],
     ];
     for (const [name, days] of cases) {
-        serve({ total: badge("16M"), month: badge("1,234,567"), days });
+        serve({ total: badge("19M"), month: badge("1,234,567"), days });
         const stats = await getPackageStats();
         assert.equal(stats.monthlyCompact, "1.2M", name);
         assert.equal(stats.floor.monthly, false, name);
@@ -178,7 +178,7 @@ test("uses the monthly badge when pepy's daily counts fail or cannot be trusted"
 });
 
 test("falls back to the floor only when both monthly sources fail", async () => {
-    serve({ total: badge("16M"), month: { status: 500 }, days: { status: 500 } });
+    serve({ total: badge("19M"), month: { status: 500 }, days: { status: 500 } });
     const stats = await getPackageStats();
     assert.equal(stats.monthlyCompact, FALLBACK.monthlyCompact);
     assert.deepEqual(stats.floor, { total: false, monthly: true });
@@ -186,8 +186,8 @@ test("falls back to the floor only when both monthly sources fail", async () => 
 
 test("throws on a production server only when both monthly sources fail", async () => {
     phase("server");
-    serve({ total: badge("16M"), month: badge("1,234,567"), days: { status: 401 } });
+    serve({ total: badge("19M"), month: badge("1,234,567"), days: { status: 401 } });
     assert.equal((await getPackageStats()).monthlyCompact, "1.2M");
-    serve({ total: badge("16M"), month: badge("0"), days: { status: 401 } });
+    serve({ total: badge("19M"), month: badge("0"), days: { status: 401 } });
     await assert.rejects(getPackageStats(), /monthly: daily counts: HTTP 401; badge: 0 is below the floor/);
 });

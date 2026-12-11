@@ -784,7 +784,7 @@ Measured, the `<dl>` ends inside the viewport at every size from 360x640 to 1920
 first-screen rule above. The download figure keeps whole from 375px (`min-[375px]:whitespace-nowrap`);
 at 360 it must wrap, or the Creator row takes three lines and the facts fall below the fold. The name and role above the h1 type themselves in at the boot screen's pace (`components/ui/TypedLine.tsx`), from 300ms after mount, carets showing only while each types. The role types as two segments split where it wraps on a phone, since a typed line cannot wrap. On a first visit this runs under the boot mask, so the hero opens already typed. A finished line shows in full from its own style, not from the animation's last step: the clip and the caret's ride fill `backwards` only. WebKit can sample an animation less than 1µs before its end, count it as finished with progress just under 1, and never sample it again, so `steps(n, end)` held step n-1; in December 2026 Instagram's in-app browser on iOS showed `[ AKSHAY DONGARE` and `LLM INFRASTRUCTUR`. Chromium rounds that progress up to 1, so no spec here can catch it; do not put `both` back.
 
-**Download figures link the number, not the sentence.** The link wraps "15 million" or "1 million" and
+**Download figures link the number, not the sentence.** The link wraps "18 million" or "1 million" and
 stops there, so the underline marks the claim rather than the words around it. All-time figures go to
 `PYPI_URL` and monthly ones to `PEPY_URL` (both in `lib/downloads.ts`). pepy's page header still says
 the latest version is 0.6.6: its metadata last synced on 24 May 2026, although its download counts
@@ -814,11 +814,14 @@ and `next dev` fall back instead, so a deploy never fails and local work runs of
 - **Floors.** All-time downloads and the release count only go up, so a live value below `FALLBACK` is a fault, "0"
   included, and is rejected like a non-numeric badge. The monthly count can fall, so its floor is half of
   `FALLBACK`'s, 500K: a real slump still shows, an empty month does not.
-- **`FALLBACK` is a floor and is worded as one.** It holds 15M, 1M and 34 releases, set on 27 October 2026 when pepy
-  said 16M and 1.2M (the compact 16M can be rounded up from 15.5M, so 15M). Where it renders, `stats.floor` puts
-  "over" before the figure, outside the link: "over 15 million downloads", "Over 1 million downloads a month", and
+- **`FALLBACK` is a floor and is worded as one.** It holds 18M, 1M and 34 releases. The 1M and 34 were set on 27 October
+  2026, when pepy said 1.2M. The 18M was set on 11 December 2026 at the owner's call, while pepy's total was 17,952,085,
+  so it ran about 48K ahead of the count, a day or two at the pace then, until pepy passed 18M. It is also the floor a
+  live all-time badge must reach, which the badge's own "18M" does. Until the badge reads 19M, the CI check warns that
+  18M is not under its floor of 17M (it takes half a unit off a compact badge); that warning is expected. Where it
+  renders, `stats.floor` puts "over" before the figure, outside the link: "over 18 million downloads", "Over 1 million downloads a month", and
   "and over 1 million every month" in place of "around" on /about and /work; the Work pills and the OG chip say
-  "15M+". So a stale fallback still reads true. The release count has no qualifier, and the CI warning keeps it
+  "18M+". So a stale fallback still reads true. The release count has no qualifier, and the CI warning keeps it
   current.
 
 **Copy and wrapping.** Visible copy uses the typographic apostrophe ’, never `&apos;` or a straight
