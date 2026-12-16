@@ -7,8 +7,8 @@ const BASE = "https://akshaydongare.com";
 const ROUTES: Array<{ path: string; lastModified: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }> = [
     { path: "/", lastModified: "2026-09-26", priority: 1.0, changeFrequency: "monthly" },
     { path: "/work", lastModified: "2026-09-24", priority: 0.9, changeFrequency: "monthly" },
-    { path: "/about", lastModified: "2026-09-24", priority: 0.9, changeFrequency: "monthly" },
-    { path: "/contact", lastModified: "2026-09-21", priority: 0.8, changeFrequency: "yearly" },
+    { path: "/about", lastModified: "2026-12-16", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/contact", lastModified: "2026-12-16", priority: 0.8, changeFrequency: "yearly" },
     { path: "/colophon", lastModified: "2026-09-27", priority: 0.3, changeFrequency: "yearly" },
     { path: "/privacy", lastModified: "2026-09-27", priority: 0.3, changeFrequency: "yearly" },
 ];

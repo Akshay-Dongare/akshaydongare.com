@@ -41,7 +41,7 @@ export function AboutContent({ stats }: { stats: PackageStats }) {
                     style={{ animationDelay: "80ms" }}
                 >
                     <p>
-                        I’m Akshay Dongare, an AI platform engineer in Raleigh, North Carolina, finishing a Master’s in Computer Science at NC State. I work on LLM infrastructure: the gateways, provider routing, auth and concurrency that sit between an application and a model. The degree finishes in December 2026, and from 11 January 2027 this is the whole job: AI platform, LLM infrastructure, or the backend work underneath both, wherever in the country the team sits. I’m authorized to work in the US on F-1 OPT through January 2030.
+                        I’m Akshay Dongare, an AI platform engineer in Raleigh, North Carolina. I work on LLM infrastructure: the gateways, provider routing, auth and concurrency that sit between an application and a model. I finished my Master’s in Computer Science at NC State in December 2026, and from 11 January 2027 this is the whole job: AI platform, LLM infrastructure, or the backend work underneath both, wherever in the country the team sits. I’m authorized to work in the US on F-1 OPT through January 2030.
                     </p>
                     <p>
                         I created <Link
