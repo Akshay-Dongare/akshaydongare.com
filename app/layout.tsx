@@ -62,7 +62,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 // sameAs tells Google the site and these four profiles are one person, not five entities it has to guess between.
-// Only true claims: no alumniOf until the degree finishes in December 2026, no worksFor as the Airbnb contract is over.
+// Only true claims: no worksFor, as the Airbnb contract is over.
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -75,6 +75,7 @@ const personJsonLd = {
     "@type": "Place",
     address: { "@type": "PostalAddress", addressLocality: "Raleigh", addressRegion: "NC", addressCountry: "US" },
   },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "North Carolina State University", url: "https://www.ncsu.edu/" },
   knowsAbout: ["LLM infrastructure", "AI platform engineering", "LangChain", "LiteLLM", "Python", "Distributed systems"],
   sameAs: [
     "https://github.com/Akshay-Dongare",

@@ -26,7 +26,7 @@ export function ContactContent() {
                     className="enter text-body text-fg-55 max-w-[560px] mb-20 text-justify hyphens-auto"
                     style={{ animationDelay: "50ms" }}
                 >
-                    I finish my Master’s at NC State in December 2026 and can start on 11 January 2027. AI platform, LLM infrastructure, or backend and platform engineering: full time preferred, contract worth hearing about, anywhere in the US, remote, hybrid or relocating. Authorized to work in the US on F-1 OPT through January 2030. If you’re building on this layer, open an issue, or send a note.
+                    I finished my Master’s at NC State in December 2026 and can start on 11 January 2027. AI platform, LLM infrastructure, or backend and platform engineering: full time preferred, contract worth hearing about, anywhere in the US, remote, hybrid or relocating. Authorized to work in the US on F-1 OPT through January 2030. If you’re building on this layer, open an issue, or send a note.
                 </p>
 
                 <div className="flex flex-col w-full border-b border-line-8">
