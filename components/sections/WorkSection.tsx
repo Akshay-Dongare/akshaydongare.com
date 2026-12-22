@@ -24,7 +24,7 @@ const buildProjects = (stats: PackageStats): Record<FeaturedId, Card> => ({
         org: "Airbnb",
         logo: "airbnb",
         role: "AI Platform · contract",
-        line: "Made the internal LLM gateway about 28 services use safe to serve two providers in one process. Shipped as a version bump, so no consumer had to migrate.",
+        line: "Re-architected the internal LLM client library used by 28 services so one process can safely call multiple providers at once. Shipped as a version bump, so no service needed code changes.",
         pills: [{ label: "28 services, zero migrations", href: LINKEDIN_EXPERIENCE, name: "28 services, zero migrations: the Airbnb role on LinkedIn" }],
     },
     "langchain-litellm": {

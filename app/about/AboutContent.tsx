@@ -41,7 +41,7 @@ export function AboutContent({ stats }: { stats: PackageStats }) {
                     style={{ animationDelay: "80ms" }}
                 >
                     <p>
-                        I’m Akshay Dongare, an AI platform engineer in Raleigh, North Carolina. I work on LLM infrastructure: the gateways, provider routing, auth and concurrency that sit between an application and a model. I finished my Master’s in Computer Science at NC State in December 2026, and from 11 January 2027 this is the whole job: AI platform, LLM infrastructure, or the backend work underneath both, wherever in the country the team sits. I’m authorized to work in the US on F-1 OPT through January 2030.
+                        I’m Akshay Dongare, an AI platform engineer in Raleigh, North Carolina. I work on LLM infrastructure: the gateways, provider routing, auth and concurrency that sit between an application and a model. I finished my Master’s in Computer Science at NC State in December 2026, and I’m available for full-time and contract roles: AI platform, LLM infrastructure, or the backend work underneath both, wherever in the country the team sits. I’m authorized to work in the US on F-1 OPT through January 2030.
                     </p>
                     <p>
                         I created <Link
@@ -83,7 +83,7 @@ export function AboutContent({ stats }: { stats: PackageStats }) {
                         .
                     </p>
                     <p>
-                        Most recently I spent two months contracting on Airbnb’s AI platform. The team already used the package I maintain, which is how they found me. The work was their internal LLM gateway, the library roughly 28 services use to reach a model. It could not safely serve two providers in one process, because configuration lived in process-wide globals: a second setup silently overwrote the first, and concurrent calls were dispatched to each other’s endpoints. The documented workaround was to re-initialize before every single call.
+                        Most recently I spent two months contracting on Airbnb’s AI platform. The team already used the package I maintain, which is how they found me. The work was their internal LLM client library, which 28 services use to reach a model. It could not safely call multiple providers in one process, because configuration lived in process-wide globals: a second setup silently overwrote the first, and concurrent calls were dispatched to each other’s endpoints. The documented workaround was to re-initialize before every single call.
                     </p>
                     <p>
                         I moved configuration out of shared globals into per-model registries resolved per request, which makes the concurrency guarantee structural rather than something a lock has to defend. Thirteen changes across ten repos, and because the public API never moved, not one consuming team had to change a line. The test suite grew from 17 tests to 144 alongside the work, and the documented code samples became the test bodies, so published text and executed text are now the same bytes and cannot drift apart. I also closed a set of credential-handling paths that were not in the original scope. The whole engagement took two calls; everything else was async.
@@ -105,7 +105,7 @@ export function AboutContent({ stats }: { stats: PackageStats }) {
 
                     <div className="flex flex-col border-b border-line-8">
                         {[
-                            { year: "2026", text: "AI platform engineering at Airbnb (contract). LLM gateway concurrency, auth and release safety" },
+                            { year: "2026", text: "AI platform engineering at Airbnb (contract). LLM client library concurrency, auth and release safety" },
                             { year: "Since 2025", text: "Creator and lead maintainer, langchain-litellm, now developed inside the langchain-ai organization" },
                             { year: "2025", text: "Applied AI engineer on Companion at the International Organization for Standardization, Geneva" },
                             { year: "2025", text: "Lead developer, Kenya Blood Donation Assistant, Global Alliance for Medical Innovation at Harvard University. Best Presentation, Spring 2025 showcase" },
