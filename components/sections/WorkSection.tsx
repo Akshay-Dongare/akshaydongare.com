@@ -50,8 +50,8 @@ const buildProjects = (stats: PackageStats): Record<FeaturedId, Card> => ({
         org: "ISO",
         logo: "iso",
         role: "Companion · applied AI engineer",
-        line: "Designed the agentic graph patterns ISO’s standards assistant runs on, and the evaluation that keeps its answers on official ISO sources.",
-        pills: [{ label: "Grounded in ISO sources", href: LINKEDIN_EXPERIENCE, name: "Grounded in ISO sources: the ISO role on LinkedIn" }],
+        line: "Designed and built new agent graph patterns for ISO’s Companion assistant, then benchmarked 13 web-search APIs and put the winner, Linkup, into production.",
+        pills: [{ label: "13 search APIs benchmarked", href: LINKEDIN_EXPERIENCE, name: "13 search APIs benchmarked: the ISO role on LinkedIn" }],
     },
     harvard: {
         org: "Harvard University",

@@ -42,7 +42,7 @@ const buildFeatured = (stats: PackageStats): Record<FeaturedId, Omit<Project, "i
     iso: {
         title: "ISO · Companion",
         logo: "iso",
-        desc: "Applied AI engineer on Companion, the assistant the International Organization for Standardization builds for its own standards work. I designed the agentic graph patterns it runs on, which is what let it scale without maintenance cost scaling with it, and ran the comparative evaluation behind its web search layer so answers come from official ISO sources rather than the open web. Started the architecture documentation and refactored the legacy codebase while I was in there.",
+        desc: "Applied AI engineer on Companion, the assistant the International Organization for Standardization builds for its own standards work. I joined during its 300+ user pilot and built production features ahead of its global launch in October 2025. I designed and built new agent graph patterns that made it easier to maintain and scale, and benchmarked 13 web-search APIs on a weighted score built with stakeholders. The winner, Linkup, went into production so answers come from official ISO sources rather than the open web. I also traced wrong answers flagged by a standards expert back to their cause, started the refactor of the legacy codebase and wrote its first architecture documentation.",
         tags: ["LANGGRAPH", "AGENTS", "RETRIEVAL", "CONTRACT"],
         link: LINKEDIN_EXPERIENCE
     },
