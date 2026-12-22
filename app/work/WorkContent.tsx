@@ -22,8 +22,8 @@ const buildFeatured = (stats: PackageStats): Record<FeaturedId, Omit<Project, "i
     airbnb: {
         title: "Airbnb · AI Platform",
         logo: "airbnb",
-        desc: "The team already used the package I maintain, which is how they found me. Their internal LLM gateway, used by roughly 28 services, could not safely serve two providers in one process, because configuration lived in process-wide globals. I moved it to per-model registries resolved per request, giving a structural concurrency guarantee rather than a lock, and put an expiry-aware cache behind the auth path. Thirteen changes across ten repos, zero consumer migrations, and a test suite that went from 17 to 144. Two calls in two months; the rest was async.",
-        tags: ["PYTHON", "LLM GATEWAY", "CONCURRENCY", "CONTRACT"],
+        desc: "The team already used the package I maintain, which is how they found me. Their internal LLM client library, used by 28 services, could not safely call multiple providers in one process, because configuration lived in process-wide globals. I moved it to per-model registries resolved per request, giving a structural concurrency guarantee rather than a lock, and put an expiry-aware cache behind the auth path. Thirteen changes across ten repos, zero consumer migrations, and a test suite that went from 17 to 144. Two calls in two months; the rest was async.",
+        tags: ["PYTHON", "LLM CLIENT LIBRARY", "CONCURRENCY", "CONTRACT"],
         link: LINKEDIN_EXPERIENCE
     },
     "langchain-litellm": {

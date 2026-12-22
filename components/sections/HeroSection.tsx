@@ -113,7 +113,7 @@ export function HeroSection({ stats }: { stats: PackageStats }) {
                             </Link> downloads
                         </dd>
                         <dt className="text-label text-lbl-60">Available</dt>
-                        <dd className="text-[1.0625rem] md:text-[1.1875rem] font-medium text-fg-90">Full-time from 11{"\u00a0"}January{"\u00a0"}2027</dd>
+                        <dd className="text-[1.0625rem] md:text-[1.1875rem] font-medium text-fg-90">Full-time and contract roles</dd>
                     </dl>
 
                     <p className="hidden lg:block text-label text-lbl-60 leading-relaxed text-right">
